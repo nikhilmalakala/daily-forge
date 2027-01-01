@@ -1,0 +1,46 @@
+{
+  "expo": {
+    "android": {
+      "adaptiveIcon": {
+        "backgroundColor": "#07070f"
+      },
+      "package": "com.nikhilmalakala.dailyforge",
+      "permissions": [
+        "android.permission.health.READ_STEPS",
+        "android.permission.health.READ_DISTANCE",
+        "android.permission.health.READ_ACTIVE_CALORIES_BURNED",
+        "android.permission.POST_NOTIFICATIONS"
+      ]
+    },
+    "experiments": {
+      "typedRoutes": false
+    },
+    "extra": {
+      "apiUrlNote": "Set EXPO_PUBLIC_API_URL to enable backend mode; unset = full offline demo mode. Health Connect needs a dev build: add react-native-health-connect config plugin + rebuild (see README)."
+    },
+    "ios": {
+      "bundleIdentifier": "com.nikhilmalakala.dailyforge",
+      "supportsTablet": true
+    },
+    "name": "Daily Forge",
+    "orientation": "portrait",
+    "plugins": [
+      "expo-router",
+      "expo-secure-store",
+      [
+        "expo-notifications",
+        {
+          "color": "#8b5cf6"
+        }
+      ],
+      "expo-asset"
+    ],
+    "scheme": "dailyforge",
+    "slug": "daily-forge",
+    "splash": {
+      "backgroundColor": "#07070f"
+    },
+    "userInterfaceStyle": "automatic",
+    "version": "1.0.0"
+  }
+}
