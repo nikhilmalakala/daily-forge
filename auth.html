@@ -1,5 +1,7 @@
 <!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' https://www.gstatic.com https://apis.google.com; style-src 'unsafe-inline'; connect-src https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://www.googleapis.com; frame-src https://daily-forge-f122c.firebaseapp.com https://accounts.google.com; img-src data:; base-uri 'none'; form-action 'none'">
 <title>Daily Forge — Google Sign-In</title>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
@@ -38,9 +40,9 @@ function finish(cred){
      (cred.credential.idToken), not the Firebase ID token from
      user.getIdToken() — fall back to the latter only if needed. */
   var token = (cred && cred.credential && cred.credential.idToken) || null;
-  var done = function(t){
+  var done = function(t){ if(typeof t!=='string'||!/^[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+$/.test(t)){setStatus('Invalid sign-in token. Please try again.',true);btn.disabled=false;return;}
     setStatus('Signed in ✓ Returning to Daily Forge…');
-    location.href = 'dailyforge://auth#idToken=' + encodeURIComponent(t);
+    try{history.replaceState(null,'',location.pathname)}catch(e){} location.replace('dailyforge://auth#idToken=' + encodeURIComponent(t)); t=null;
   };
   if (token) { done(token); return; }
   cred.user.getIdToken().then(done).catch(function(e){
