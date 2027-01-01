@@ -1,0 +1,52 @@
+name: Build Daily Forge APK
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/build-apk.yml"
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+          cache-dependency-path: mobile/package-lock.json
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+      - name: Install dependencies
+        working-directory: mobile
+        run: npm ci
+      - name: Expo prebuild Android
+        working-directory: mobile
+        run: npx expo prebuild --platform android --no-install
+      - name: Build release APK
+        working-directory: mobile/android
+        run: ./gradlew assembleRelease -x lintVitalRelease
+      - name: Rename APK
+        run: |
+          APK=$(find mobile/android/app/build/outputs/apk/release -name '*.apk' | head -1)
+          echo "Found: $APK"
+          cp "$APK" daily-forge.apk
+          ls -lh daily-forge.apk
+      - uses: actions/upload-artifact@v4
+        with:
+          name: daily-forge-apk
+          path: daily-forge.apk
+      - name: Publish GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v1.0.0
+          name: Daily Forge v1.0.0
+          body: Daily Forge — Forge Your Life. Earn Your Power. Install daily-forge.apk on Android.
+          files: daily-forge.apk
