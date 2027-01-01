@@ -40,7 +40,7 @@ export default function Auth() {
         {mode === 'register' && <Btn label="Create Account" disabled={busy} onPress={() => run(() => register(username, email, password))} />}
         {mode === 'forgot' && <Btn label="Send Reset Code" disabled={busy} onPress={() => run(async () => { if (apiMode) await AuthApi.forgot(email); toast(apiMode ? 'Reset code sent to your email' : 'Demo: use any code on the Reset tab'); setMode('reset'); })} />}
         {mode === 'reset' && <Btn label="Reset Password" disabled={busy} onPress={() => run(async () => { if (apiMode) await AuthApi.reset(email, code, password); toast('Password reset — sign in now'); setMode('login'); })} />}
-        <Btn ghost label="Continue with Google" onPress={() => toast('Google sign-in: wired via backend /auth/google + expo-auth-session ID token (see src/api/client.ts). Demo mode uses local account.')} />
+        <Btn ghost label="Continue with Google" onPress={() => toast('Google sign-in needs backend setup. Use Create Account — demo mode works offline.')} />
         <P muted size={12}>Demo tip: any email/password works. Use an email starting with "admin" to preview the Admin screen. Session persists across restarts (AsyncStorage; JWT in SecureStore in API mode).</P>
       </Card>
     </Screen>

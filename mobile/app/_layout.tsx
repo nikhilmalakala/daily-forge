@@ -16,7 +16,7 @@ function Shell() {
     const inAuth = segments[0] === 'auth';
     const inOnboarding = segments[0] === 'onboarding';
     if (!state.auth && !inAuth) router.replace('/auth');
-    else if (state.auth && !state.onboarded && !inOnboarding && !inAuth) router.replace('/onboarding');
+    else if (state.auth && !state.onboarded && !inOnboarding) router.replace('/onboarding');
     else if (state.auth && state.onboarded && (inAuth || inOnboarding)) router.replace('/(tabs)');
   }, [ready, state.auth, state.onboarded, segments]); // eslint-disable-line
   const c = theme.colors;
